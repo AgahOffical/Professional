@@ -73,14 +73,8 @@
 
         <!-- 1. GİRİŞ EKRANI -->
         <div id="login-view" class="fade-in">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white">Geliştirici Girişi</h2>
-              <p class="text-sm text-neutral-300 mt-1">Hesabınıza erişmek için kullanıcı adı ve şifrenizi girin.</p>
-            </div>
-            <button type="button" id="fill-demo-btn" class="text-xs font-mono-code px-3 py-1.5 rounded-lg bg-black hover:bg-neutral-900 text-red-400 border border-red-600/40 transition cursor-pointer">
-              Demo Doldur
-            </button>
+          <div class="mb-6 text-center">
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Geliştirici Girişi</h2>
           </div>
 
           <form id="login-form" class="space-y-5" novalidate>
@@ -100,7 +94,7 @@
                   name="username"
                   type="text"
                   autocomplete="username"
-                  placeholder="ör. dev_ahmet"
+                  placeholder="Kullanıcı adınızı girin"
                   required
                   class="input-field w-full rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-neutral-500"
                 />
@@ -147,12 +141,11 @@
             </div>
 
             <!-- Beni Hatırla -->
-            <div class="flex items-center justify-between">
+            <div class="flex items-center">
               <label class="inline-flex items-center gap-2 text-sm text-neutral-200 cursor-pointer select-none">
                 <input id="remember-me" type="checkbox" class="w-4 h-4 rounded border-neutral-600 bg-black accent-red-600 focus:ring-red-500/40" />
                 <span>Oturumu açık tut</span>
               </label>
-              <span class="text-xs text-neutral-400 font-mono-code">SSH / Token hazır</span>
             </div>
 
             <!-- GİRİŞ YAP ve KAYIT OL Butonları -->
@@ -326,12 +319,12 @@
 
   <script>
     (function () {
-      // Başlangıç geliştirici hesabı (bellek içi kullanıcı listesi)
+      // Sabit geliştirici hesabı (bellek içi kullanıcı listesi)
       const users = [
         {
-          username: 'dev_ahmet',
-          email: 'ahmet@yazilim.dev',
-          password: 'Yazilim2026!',
+          username: 'GÜLTEKİN',
+          email: 'gultekin@yazilim.dev',
+          password: '19070608',
           role: 'Full-Stack Geliştirici'
         }
       ];
@@ -389,7 +382,7 @@
         document.getElementById('dash-username').textContent = user.username;
         document.getElementById('dash-role').textContent = user.role + ' • ' + user.email;
         document.getElementById('dash-user-count').textContent = String(users.length);
-        document.getElementById('dash-token').textContent = 'dp_live_' + btoa(user.username).replace(/=/g, '').toLowerCase() + '_9f4a21';
+        document.getElementById('dash-token').textContent = 'dp_live_' + btoa(unescape(encodeURIComponent(user.username))).replace(/=/g, '').toLowerCase() + '_9f4a21';
         switchView(dashboardView);
       }
 
@@ -410,12 +403,7 @@
         loginPassword.type = isPassword ? 'text' : 'password';
       });
 
-      // Demo bilgileri doldurma
-      document.getElementById('fill-demo-btn').addEventListener('click', function () {
-        loginUsername.value = 'dev_ahmet';
-        loginPassword.value = 'Yazilim2026!';
-        showBanner('info', 'Demo geliştirici bilgileri dolduruldu. "GİRİŞ YAP" butonuna tıklayabilirsiniz.');
-      });
+
 
       // Görünüm geçişleri
       document.getElementById('go-register-btn').addEventListener('click', function () {
@@ -452,11 +440,11 @@
         }
 
         const matchedUser = users.find(function (u) {
-          return u.username.toLowerCase() === username.toLowerCase() && u.password === password;
+          return u.username.toLocaleLowerCase('tr-TR') === username.toLocaleLowerCase('tr-TR') && u.password === password;
         });
 
         if (!matchedUser) {
-          showBanner('error', 'Kullanıcı adı veya şifre hatalı. Demo için "Demo Doldur" butonunu kullanabilir veya yeni hesap açabilirsiniz.');
+          showBanner('error', 'Kullanıcı adı veya şifre hatalı. Lütfen bilgilerinizi kontrol edin veya yeni hesap açın.');
           return;
         }
 
@@ -503,7 +491,7 @@
         }
 
         const exists = users.some(function (u) {
-          return u.username.toLowerCase() === username.toLowerCase();
+          return u.username.toLocaleLowerCase('tr-TR') === username.toLocaleLowerCase('tr-TR');
         });
         if (exists) {
           showBanner('error', 'Bu kullanıcı adı zaten kayıtlı. Lütfen farklı bir kullanıcı adı seçin.');
@@ -530,7 +518,7 @@
         }
 
         const user = users.find(function (u) {
-          return u.username.toLowerCase() === username.toLowerCase();
+          return u.username.toLocaleLowerCase('tr-TR') === username.toLocaleLowerCase('tr-TR');
         });
         if (!user) {
           showBanner('error', 'Bu kullanıcı adına ait kayıt bulunamadı.');
